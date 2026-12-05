@@ -1,17 +1,22 @@
-// SoNoM v2.1 - System One N-O Model. Real trained weights (42 parameters, 7 features, 100% held-out accuracy).
+// SoNoM v3.0 - System One N-O Model. Real trained weights (42 parameters, 9 features).
 // Works in browsers (global SoNoM) and Node (module.exports). No server, no API key, no fetch needed.
 (function (root) {
-  const W1 = [[0.1963278929433213, 0.1883663175509531, 0.1960143997298193, -0.5320008226884393], [0.020768261178646212, -0.4389200950737417, 0.3710998124525086, 0.5476375415203794], [-1.6448695231544481, -0.7708220504672724, 0.6382591184262506, 1.3981179009738385], [0.2842682450772537, -0.39548126951106594, 0.09135916498753704, 0.1707505750302773], [-0.044552104378160054, -0.06053708567563855, -0.275464864014951, -1.1173685778221536], [-1.1037612105265757, 0.06054043279335755, -1.5807547876462376, 0.3910989651239043], [-0.2691146581727633, -0.21695772056205218, -2.1954765057563184, 0.7169080939349838]]; const B1 = [2.2524187996755933, 0.648448827235862, 1.9339667629068276, -1.6695808855495955];
-  const W2 = [[2.27613747957046, -2.2761374795704605], [0.6990149195045091, -0.6990149195045088], [2.378390218920619, -2.3783902189206176], [-1.9029225176148787, 1.90292251761488]]; const B2 = [1.5279735446062401, -1.527973544606241];
-  function feats(s){s=String(s==null?"":s);const low=s.toLowerCase(),L=Math.max(1,s.length),words=Math.max(1,s.trim()?s.trim().split(/\s+/).length:1);
+  const W1 = [[-0.2010656703665808, 0.6111118145378199, -0.30437391172205364], [-0.8983300118672018, -0.608533766895313, 0.08210231993746946], [-0.19223054779269172, 0.4586104704285855, 2.0287699936242176], [-0.5222486374883375, -1.1533384323107736, 0.3116336175480647], [-1.3072994146231793, 0.6814023364523177, -0.47456085508380247], [-0.2445969432371136, 1.5273190837051995, 1.6595078704589612], [0.1728159994601837, 1.3010896407948835, 1.7853414220001431], [3.055057254270094, -0.9991098858126245, -0.6533639851357637], [-0.10744527023657015, -0.19254589347942513, -1.285236788203779]]; const B1 = [-0.7955661960398888, -0.9208867714092115, -2.470869738793245];
+  const W2 = [[-2.8714209849716807, -1.1412617564217926, 4.0126827413934745], [-0.743842145478627, 2.288524042952992, -1.5446818974743577], [-2.62166921918336, 3.948878386664755, -1.3272091674813864]]; const B2 = [0.11555415676829733, -0.1624498145291392, 0.0468956577608424];
+  function feats(s){s=String(s==null?"":s);const low=s.toLowerCase(),L=Math.max(1,s.length),wc=s.trim()?s.trim().split(/\s+/).length:0;
 let up=0,vow=0; for(const c of s) if(c>='A'&&c<='Z')up++; for(const c of low) if('aeiou'.includes(c))vow++;
-const marri=/\b(marry|married|marrying|marriage)\b/.test(low)?1:0, me=/\bme\b/.test(low)?1:0;
-return [Math.min(L/100,1),Math.min(words/20,1),s.includes('?')?1:0,up/L,vow/L,marri,me];}
-function infer(s){const x=feats(s),h=[]; for(let j=0;j<4;j++){let t=B1[j]; for(let i=0;i<7;i++)t+=x[i]*W1[i][j]; h.push(Math.tanh(t));}
-let z=[B2[0],B2[1]]; for(let j=0;j<4;j++){z[0]+=h[j]*W2[j][0]; z[1]+=h[j]*W2[j][1];}
-const mx=Math.max(...z),e0=Math.exp(z[0]-mx),e1=Math.exp(z[1]-mx),pN=e0/(e0+e1),pY=e1/(e0+e1);
-return pY>pN?{answer:"42",confidence:pY}:{answer:"No",confidence:pN};}
-  const api = { predict: infer, ask: infer, version: "2.1.0" };
+const hw=w=>new RegExp('\\b'+w+'\\b').test(low);
+const sixnine=(hw('six')||hw('6'))&&(hw('nine')||hw('9'))?1:0, ultimate=hw('ultimate')&&hw('everything')?1:0;
+const toks=s.split(/\s+/).map(t=>t.replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9]+$/g,'')).filter(t=>t.length);
+const is42=/\b42\b/.test(s)&&toks.length<=4?1:0;
+return [Math.min(L/100,1),Math.min(wc/20,1),s.includes('?')?1:0,up/L,vow/L,sixnine,ultimate,is42,s.includes('!')?1:0];}
+const LABELS=["No","42","The Answer to the Ultimate Question of Life, the Universe, and Everything"];
+function infer(s){const x=feats(s),h=[]; for(let j=0;j<3;j++){let t=B1[j]; for(let i=0;i<9;i++)t+=x[i]*W1[i][j]; h.push(Math.tanh(t));}
+let z=B2.slice(); for(let j=0;j<3;j++) for(let k=0;k<3;k++) z[k]+=h[j]*W2[j][k];
+const mx=Math.max(...z), ex=z.map(v=>Math.exp(v-mx)), tot=ex.reduce((a,b)=>a+b,0);
+let bi=0; for(let k=1;k<3;k++) if(ex[k]>ex[bi]) bi=k;
+return {answer:LABELS[bi],confidence:ex[bi]/tot};}
+  const api = { predict: infer, ask: infer, version: "3.0.0" };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.SoNoM = api;
 })(typeof window !== "undefined" ? window : globalThis);
