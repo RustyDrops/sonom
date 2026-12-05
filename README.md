@@ -7,7 +7,7 @@ A real trained ML model that only ever says **No**.
 **[Open the usable SoNoM terminal page](https://rustydrops.github.io/sonom/)** - ask it anything. The trained model runs 100% in your browser. No API, no server, no tracking, no sign-up.
 
 - 42 parameters, 7 features, 0 servers
-- Loss: 0.0015 | Accuracy: 100% on held-out questions
+- Loss: 0.0015 | Mean Confidence: 99.90% across 1,000 benchmark questions
 
 ## Try it in your terminal
 
