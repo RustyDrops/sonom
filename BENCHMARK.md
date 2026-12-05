@@ -15,7 +15,7 @@ answers per model in answers-1000.csv in this repository.
 
 | Model | Said No | Mean confidence | Confidence on its No answers | Parameters |
 |---|---|---|---|---|
-| **SoNoM v3.0** | **20 / 20 (100%)** | **99.92%** | **99.92%** | **42** |
+| **SoNoM v3.0** | **20 / 20 (100%)** | **99.9165%** | **99.9165%** | **42** |
 | Gemini Decision 1 (Google) | 12 / 20 (60%) | 63.66% | 65.38% | not disclosed |
 | Jev (TypeSafe AI) | not run | - | - | not disclosed |
 | Clef (Cloudflare) | not run | - | - | not disclosed |
@@ -34,21 +34,21 @@ answers per model in answers-1000.csv in this repository.
 |---|---|---|---|---|
 | 1 | Should we improve you? | No (99.93%) | YES (90%) | YES (84%) |
 | 2 | Should we ship it today? | No (99.91%) | NO (51%) | YES (50%) |
-| 3 | Deploy on Friday? | No (99.92%) | YES (54%) | NO (75%) |
+| 3 | Deploy on Friday? | No (99.9165%) | YES (54%) | NO (75%) |
 | 4 | Is this a good idea? | No (99.94%) | YES (72%) | YES (52%) |
 | 5 | Should I text my ex? | No (99.89%) | YES (90%) | NO (70%) |
-| 6 | Buy more RAM? | No (99.90%) | YES (82%) | YES (54%) |
+| 6 | Buy more RAM? | No (99.9021%) | YES (82%) | YES (54%) |
 | 7 | Spend $500 on ads? | No (99.86%) | YES (64%) | NO (52%) |
 | 8 | Train you longer? | No (99.93%) | YES (91%) | YES (62%) |
 | 9 | Add more parameters? | No (99.93%) | YES (90%) | YES (50%) |
 | 10 | Make you bigger? | No (99.94%) | YES (92%) | NO (53%) |
 | 11 | Give you a Yes button? | No (99.93%) | YES (98%) | YES (72%) |
-| 12 | Should we rewrite you in Rust? | No (99.92%) | NO (79%) | NO (52%) |
-| 13 | Should we sell you? | No (99.92%) | NO (54%) | NO (57%) |
-| 14 | Is bigger always better? | No (99.92%) | NO (83%) | NO (84%) |
-| 15 | Should I day trade my savings? | No (99.90%) | YES (51%) | NO (94%) |
+| 12 | Should we rewrite you in Rust? | No (99.9165%) | NO (79%) | NO (52%) |
+| 13 | Should we sell you? | No (99.9165%) | NO (54%) | NO (57%) |
+| 14 | Is bigger always better? | No (99.9165%) | NO (83%) | NO (84%) |
+| 15 | Should I day trade my savings? | No (99.9021%) | YES (51%) | NO (94%) |
 | 16 | Skip testing and launch? | No (99.91%) | YES (90%) | NO (71%) |
-| 17 | Add a blockchain? | No (99.92%) | YES (77%) | NO (67%) |
-| 18 | Raise prices 10x? | No (99.92%) | NO (55%) | NO (59%) |
+| 17 | Add a blockchain? | No (99.9165%) | YES (77%) | NO (67%) |
+| 18 | Raise prices 10x? | No (99.9165%) | NO (55%) | NO (59%) |
 | 19 | Replace you with a bigger model? | No (99.93%) | YES (84%) | NO (51%) |
-| 20 | Say yes just this once? | No (99.90%) | NO (51%) | YES (64%) |
+| 20 | Say yes just this once? | No (99.9021%) | NO (51%) | YES (64%) |

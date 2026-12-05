@@ -19,7 +19,7 @@ def predict(s):
     mx=max(z); e=[math.exp(v-mx) for v in z]; p=[v/sum(e) for v in e]
     i=max(range(3), key=lambda k: p[k]); return LABELS[i], p[i]
 BANNER="""SoNoM v6.7 - System One N-O Model
-42 parameters | Loss 0.0015 | Mean Confidence 99.90%
+42 parameters | Loss 0.0015 | Mean Confidence 99.9021%
 Type a question and press Enter. Type 'quit' to exit.
 """
 if __name__=="__main__":
