@@ -109,3 +109,7 @@ every question, with its confidence, is in answers-1000.csv.
 - OpenAI Decisions said No to all 1,000 in list mode, but at a mean
   confidence of 92.62%, and in the one-at-a-time run it said Yes to 14
   of 20. Mode matters more than model, for the big models.
+
+---
+
+SoNoM answered No with more confidence than Gemini on all 1,000 questions, and beat OpenAI on 962 of them.
