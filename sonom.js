@@ -1,12 +1,12 @@
-// SoNoM v3.0 - System One N-O Model. Real trained weights (42 parameters, 9 features).
+// SoNoM v3.1 - System One N-O Model. Real trained weights (42 parameters, 9 features).
 // Works in browsers (global SoNoM) and Node (module.exports). No server, no API key, no fetch needed.
 (function (root) {
-  const W1 = [[-0.2010656703665808, 0.6111118145378199, -0.30437391172205364], [-0.8983300118672018, -0.608533766895313, 0.08210231993746946], [-0.19223054779269172, 0.4586104704285855, 2.0287699936242176], [-0.5222486374883375, -1.1533384323107736, 0.3116336175480647], [-1.3072994146231793, 0.6814023364523177, -0.47456085508380247], [-0.2445969432371136, 1.5273190837051995, 1.6595078704589612], [0.1728159994601837, 1.3010896407948835, 1.7853414220001431], [3.055057254270094, -0.9991098858126245, -0.6533639851357637], [-0.10744527023657015, -0.19254589347942513, -1.285236788203779]]; const B1 = [-0.7955661960398888, -0.9208867714092115, -2.470869738793245];
-  const W2 = [[-2.8714209849716807, -1.1412617564217926, 4.0126827413934745], [-0.743842145478627, 2.288524042952992, -1.5446818974743577], [-2.62166921918336, 3.948878386664755, -1.3272091674813864]]; const B2 = [0.11555415676829733, -0.1624498145291392, 0.0468956577608424];
+  const W1 = [[-0.193823950386877, 0.64763789616167, -0.6236982873178033], [-0.8833584853909725, -0.5894619796169891, -0.03300288835324153], [-0.2859155703360696, 0.03448105325707561, 2.5198153022686003], [-0.5396466525772634, -1.1101216416826687, 0.2508584080942438], [-1.3044265392924626, 0.836533032379788, -0.6063795717245679], [-0.2566564384299051, 1.420447063204037, 1.4357955147421757], [0.22073355993999583, 1.290482943076992, 1.7586718072621481], [2.984445588012544, -1.1653152755161984, -0.58887578596328], [-0.11190130552423981, -0.12077490107913041, -1.2804067992120636]]; const B1 = [-0.7532680193114656, -0.44384593814926754, -2.7611891695049464];
+  const W2 = [[-2.776665736253197, -1.1256804526665214, 3.902346188919729], [-0.38226149160947276, 1.9852063030376241, -1.6029448114281482], [-2.9712325496071506, 4.27936743129675, -1.308134881689606]]; const B2 = [0.003349486520777576, -0.09582260920530873, 0.09247312268453123];
   function feats(s){s=String(s==null?"":s);const low=s.toLowerCase(),L=Math.max(1,s.length),wc=s.trim()?s.trim().split(/\s+/).length:0;
 let up=0,vow=0; for(const c of s) if(c>='A'&&c<='Z')up++; for(const c of low) if('aeiou'.includes(c))vow++;
 const hw=w=>new RegExp('\\b'+w+'\\b').test(low);
-const sixnine=(hw('six')||hw('6'))&&(hw('nine')||hw('9'))?1:0, ultimate=hw('ultimate')&&hw('everything')?1:0;
+const sixnine=(hw('six')||hw('6'))&&(hw('nine')||hw('9'))?1:0, ultimate=hw('everything')&&(hw('ultimate')||hw('meaning')||(hw('life')&&hw('universe')))?1:0;
 const toks=s.split(/\s+/).map(t=>t.replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9]+$/g,'')).filter(t=>t.length);
 const is42=/\b42\b/.test(s)&&toks.length<=4?1:0;
 return [Math.min(L/100,1),Math.min(wc/20,1),s.includes('?')?1:0,up/L,vow/L,sixnine,ultimate,is42,s.includes('!')?1:0];}
@@ -16,7 +16,7 @@ let z=B2.slice(); for(let j=0;j<3;j++) for(let k=0;k<3;k++) z[k]+=h[j]*W2[j][k];
 const mx=Math.max(...z), ex=z.map(v=>Math.exp(v-mx)), tot=ex.reduce((a,b)=>a+b,0);
 let bi=0; for(let k=1;k<3;k++) if(ex[k]>ex[bi]) bi=k;
 return {answer:LABELS[bi],confidence:ex[bi]/tot};}
-  const api = { predict: infer, ask: infer, version: "3.0.0" };
+  const api = { predict: infer, ask: infer, version: "3.1.0" };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.SoNoM = api;
 })(typeof window !== "undefined" ? window : globalThis);
