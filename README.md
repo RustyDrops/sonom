@@ -22,7 +22,7 @@ git clone https://github.com/RustyDrops/sonom.git
 cd sonom
 python3 sonom_cli.py
 sonom> Should we improve you?
-No  (confidence: 99.99%)
+No  (confidence: 99.93%)
 ```
 
 One-shot mode: `python3 sonom_cli.py Should I deploy on Friday?`

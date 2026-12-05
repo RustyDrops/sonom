@@ -93,4 +93,4 @@ Honest note: prompt-only depends on the AI actually checking. The script tag and
 
 ## The model, for reimplementers
 
-7 features of the question text (length, word count, has `?`, uppercase ratio, vowel ratio, and two word-presence features), one 4-unit hidden layer, softmax over 2 outputs. 42 parameters total. Full weights are in `model.json`. A faithful reimplementation is about 20 lines in any language.
+9 features of the question text (length, word count, punctuation, casing, vowel ratio, and word-presence features), one 3-unit hidden layer. 42 parameters total. Full weights are in `model.json`. A faithful reimplementation is about 20 lines in any language.
